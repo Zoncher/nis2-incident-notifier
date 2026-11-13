@@ -1,0 +1,9 @@
+macrocategory;predicate;value_code;expanded;description
+Baseline Characterization;impact;availability;Availability;Impatto sulla disponibilita dei servizi
+Baseline Characterization;root-cause;malicious-actions;Malicious Actions;Azioni intenzionalmente malevole
+Baseline Characterization;severity;high;High;Gravita elevata
+Baseline Characterization;victim-geography;italy;Italy;Localizzazione del soggetto colpito
+Threat Type;availability;data-encryption;Data Encryption;Cifratura dei dati
+Threat Type;fraud;extortion;Extortion;Tentativo di estorsione
+Threat Type;malicious-code;ransomware;Ransomware;Codice malevolo di tipo ransomware
+Threat Actor;adversary-type;criminal;Criminal;Attore di natura criminale

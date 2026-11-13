@@ -1,0 +1,25 @@
+<!doctype html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NIS2 | Incident Notifier Demo</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="brand"><span class="dot"></span> NIS2 Incident Notifier <small>PROTOTIPO DIDATTICO</small></div><div class="header-note">Non trasmette dati al CSIRT Italia</div></header>
+<main><section class="hero"><p class="eyebrow">GESTIONE GUIDATA DI INCIDENTI SIGNIFICATIVI</p><h1>Dall'incidente alla relazione finale.</h1><p>Valutazione di significatività, controllo dei campi, documenti PDF e JSON e cronologia immutabile delle notifiche simulate.</p><div id="status" class="banner">Caricamento dati...</div></section>
+<div class="columns"><section class="panel"><h2>1. Registra o aggiorna un incidente</h2><form id="incidentForm">
+<label>Codice incidente <input name="incidentCode" value="DEMO-RANSOM-2026" required></label>
+<div class="two"><label>Data e ora evento <input type="datetime-local" name="occurredAt" value="2026-01-20T00:55" required></label><label>Data e ora conoscenza <input type="datetime-local" name="detectedAt" value="2026-01-20T09:30" required></label></div>
+<div class="two"><label>Servizio impattato <select id="serviceSelect" name="affectedServiceId" required></select></label><label>Ruolo del referente <input name="contactRole" value="IT Manager - Referente CSIRT" required></label></div>
+<label>Descrizione <textarea name="description" rows="3" required>Ransomware: cifratura di server e postazioni, caso didattico anonimizzato.</textarea></label>
+<div class="two"><label>Utenti impattati <input type="number" name="usersImpacted" value="30" min="0" required></label><label>Durata interruzione (min) <input type="number" name="observedOutageMinutes" value="3330" min="0" required></label></div>
+<div class="two"><label>Categoria iniziale <select name="currentClassification" id="categorySelect"></select></label><label class="check"><input type="checkbox" name="potentialExfiltration"> Possibile esfiltrazione, NON confermata</label></div>
+<div class="two"><label class="check"><input type="checkbox" name="confirmedDisclosure"> Perdita riservatezza esterna CONFERMATA</label><label class="check"><input type="checkbox" name="confirmedIntegrityLoss"> Perdita integrità esterna CONFERMATA</label></div>
+<label>Attributi descrittivi TC-ACN (Ctrl/Cmd + clic per selezioni multiple) <select id="tcAcnSelect" name="tcAcnTags" multiple size="8"></select></label>
+<label id="tcAcnScope" class="hint">Caricamento tassonomia descrittiva...</label>
+<label>Impatto sui servizi <textarea name="impactDescription" rows="2">Impossibilità di utilizzare i sistemi aziendali durante il ripristino.</textarea></label>
+<label>Misure immediate <textarea name="mitigationActions" rows="2">Isolamento sistemi, verifica backup, ripristino su infrastruttura bonificata.</textarea></label>
+<label>Causa radice (se conosciuta) <textarea name="rootCause" rows="2">Punto di ingresso ancora in analisi nella fase iniziale.</textarea></label>
+<label>Azioni di recupero <textarea name="recoveryActions" rows="2">Ripristino backup, bonifica endpoint e cambio credenziali.</textarea></label>
+<label>Impatto transfrontaliero <input name="crossBorderImpact" value="Non rilevato nella simulazione"></label>
+<button type="submit">Salva incidente / Aggiorna dati</button></form></section>
+<section class="panel side"><h2>2. Valuta e genera</h2><p>L'app conserva una nuova versione per ogni documento e non altera gli snapshot precedenti.</p><div class="chip" id="activeId">Nessun incidente selezionato</div><div class="actions"><button id="evaluate" class="secondary">Valuta significatività</button><button id="deadlines" class="secondary">Calcola scadenze</button><button id="matrix" class="secondary">Scarica matrice CSV</button></div>
+<h3>Documenti</h3><label>Fase <select id="phase"><option value="PRE">Pre-notifica 24h</option><option value="N72">Notifica 72h</option><option value="FINAL">Relazione finale</option></select></label>
+<div class="actions"><button id="draft">Salva nuova bozza</button><button id="sent" class="danger">Simula invio (immutabile)</button></div>
+<h3>3. Riclassificazione tardiva</h3><p>Disponibile dopo la simulazione di invio della notifica 72h.</p><label>Nuova categoria <select id="newCode"><option value="IS-1">IS-1 — riservatezza</option><option value="IS-2">IS-2 — integrità</option><option value="IS-3">IS-3 — disponibilità</option></select></label><label>Motivazione <textarea id="reason" rows="2">Evidenze aggiuntive confermano una perdita di riservatezza esterna (esclusivamente scenario simulato).</textarea></label><button id="reclass" class="secondary">Registra riclassificazione</button>
+<h3>Registro</h3><div id="documents"></div><h3>Log operazioni</h3><pre id="result">Pronto.</pre></section></div>
+<footer>Finalità formative • Esempio anonimo • Nessuna autenticazione o invio ufficiale integrato • Uso solo in rete locale</footer></main><script src="/app.js"></script></body></html>

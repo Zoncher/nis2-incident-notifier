@@ -1,0 +1,12 @@
+campo;PRE;N72;FINAL
+incidentCode;SI;SI;SI
+occurredAt;SI;SI;SI
+detectedAt;SI;SI;SI
+description;SI;SI;SI
+contactRole;SI;SI;SI
+currentClassification;SI;SI;SI
+impactDescription;NO;SI;SI
+mitigationActions;NO;SI;SI
+rootCause;NO;NO;SI
+recoveryActions;NO;NO;SI
+crossBorderImpact;NO;NO;SI

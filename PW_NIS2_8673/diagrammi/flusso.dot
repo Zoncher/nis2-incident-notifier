@@ -1,0 +1,13 @@
+digraph flow {
+ graph [rankdir=TB,bgcolor=white,nodesep=0.4,ranksep=0.55];
+ node [shape=box,style="rounded,filled",fontname="Helvetica",color="#91a7bd",fillcolor="#eef3f8",fontsize=12];
+ edge [color="#58718a"];
+ a [label="Registrazione incidente"]; b [label="Regole di significativita",shape=diamond,fillcolor="#fff0d5"];
+ no [label="Sotto soglia\narchiviazione e monitoraggio",fillcolor="#f2f2f2"];
+ pre [label="PRE 24h\nBozza -> invio simulato"];
+ n72 [label="N72 72h\nBozza -> invio simulato"];
+ re [label="Nuova evidenza?",shape=diamond,fillcolor="#fff0d5"];
+ audit [label="Riclassificazione\nAudit + vecchio snapshot intatto",fillcolor="#e6f4ef"];
+ final [label="FINAL\nCronologia + PDF/JSON"];
+ a->b; b->no[label="NO"]; b->pre[label="SI"];pre->n72;n72->re;re->audit[label="SI"];re->final[label="NO"];audit->final;
+}

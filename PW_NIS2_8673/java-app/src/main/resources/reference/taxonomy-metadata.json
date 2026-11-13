@@ -1,0 +1,10 @@
+{
+ "version": "ACN-2026-02-17-IMPORTANT",
+ "source_url": "https://www.gazzettaufficiale.it/eli/id/2026/02/17/26A00713/sg",
+ "source_date": "2026-02-17",
+ "acquired_on": "2026-11-07",
+ "scope": "soggetto NIS importante simulato; allegato A determina 09-02-2026",
+ "official_categories": 3,
+ "official_subcategories": 0,
+ "caution": "La tassonomia NIS dei soggetti essenziali ha anche IS-4 (ACN 379907/2025 allegato 4). La presente CSV non e' esaustiva per tali soggetti. I tag ransomware/availability del caso reale sono dimensioni aggiuntive, non sottocategorie della presente tassonomia."
+}

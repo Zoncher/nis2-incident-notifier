@@ -1,0 +1,13 @@
+digraph architecture {
+ graph [rankdir=TB,bgcolor="white",fontname="Helvetica",nodesep=0.4,ranksep=0.65];
+ node [shape=box,style="rounded,filled",fontname="Helvetica",color="#9ab1c7",fillcolor="#f3f6fa",fontsize=12];
+ edge [color="#637e96",penwidth=1.6];
+ browser [label="BROWSER WEB\nHTML / CSS / JavaScript",fillcolor="#e6f2f1"];
+ controller [label="REST CONTROLLER\n/api/incidents, /api/documents",fillcolor="#e9eefb"];
+ service [label="APPLICATION SERVICE\nSignificance / Notification / PDF",fillcolor="#eef2ff"];
+ repo [label="REPOSITORY JPA\nIncident / DocumentVersion / Taxonomy",fillcolor="#f6f3e7"];
+ db [label="DATABASE RELAZIONALE\nH2 locale / PostgreSQL Docker",shape=cylinder,fillcolor="#fef5e7"];
+ files [label="EXPORT PDF / JSON\nSnapshot e SHA-256",fillcolor="#f2f2f2"];
+ browser->controller->service->repo->db;
+ service->files;
+}

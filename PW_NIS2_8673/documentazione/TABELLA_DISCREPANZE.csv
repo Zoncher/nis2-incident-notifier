@@ -1,0 +1,5 @@
+categoria_ufficiale;categoria_modello;discrepanza;motivazione
+IS-1;IS-1;NO;Corrispondenza diretta uno a uno
+IS-2;IS-2;NO;Corrispondenza diretta uno a uno
+IS-3;IS-3;NO;Corrispondenza diretta uno a uno
+TC-ACN 2025 v2.0;219 valori;8 valori dimostrativi;211 valori mancanti nel dataset demo - import integrale non eseguito

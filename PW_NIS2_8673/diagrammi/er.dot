@@ -1,0 +1,19 @@
+digraph er {
+ graph [rankdir=LR,bgcolor="white",fontname="Helvetica",nodesep=0.38,ranksep=1.0];
+ node [shape=record,style="filled",fontname="Helvetica",color="#95a9c0",fillcolor="#f8fafc",fontsize=10];
+ edge [color="#637e96",fontsize=10,arrowsize=0.65];
+ taxonomy_versions [label="{taxonomy_versions|PK id\lversion_label\lsource_url\lacquired_on\lsubject_scope\l}"];
+ taxonomy_categories [label="{taxonomy_categories|PK id\lFK taxonomy_version_id\lcode\ldescription\lparent_code\l}"];
+ tc_acn_versions [label="{tc_acn_versions|PK id\lversion_label\lsource_url\lacquired_on\ldataset_mode\lexpected_predicates / values\l}"];
+ tc_acn_attributes [label="{tc_acn_attributes|PK id\lFK taxonomy_version_id\lmacrocategory / predicate\lvalue_code / expanded\ldescription\l}"];
+ critical_services [label="{critical_services|PK id\lservice_name\lexpected_service_minutes\ltotal_users\l}"];
+ incidents [label="{incidents|PK id\lFK affected_service_id\lincident_code\loccurred_at / detected_at\lusers_impacted / outage_minutes\lconfirmed_disclosure\lconfirmed_integrity_loss\lcurrent_classification\ltc_acn_tags (JSON)\limpact/mitigation/recovery\l}"];
+ document_versions [label="{document_versions|PK id\lFK incident_id\lFK taxonomy_version_id\lphase / version_no\ldocument_status\ljson_payload\lsha256\lcreated_at / transmitted_at\l}"];
+ reclassifications [label="{reclassifications|PK id\lFK incident_id\lprevious_code / new_code\lreason\lchanged_at\l}"];
+ tc_acn_versions -> tc_acn_attributes [label="1 : N"];
+ taxonomy_versions -> taxonomy_categories [label="1 : N"];
+ taxonomy_versions -> document_versions [label="1 : N"];
+ critical_services -> incidents [label="1 : N"];
+ incidents -> document_versions [label="1 : N"];
+ incidents -> reclassifications [label="1 : N"];
+}

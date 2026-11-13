@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: nis2
+      POSTGRES_USER: nis2
+      POSTGRES_PASSWORD: nis2demo
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - nis2_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nis2"]
+      interval: 5s
+      retries: 10
+  app:
+    build: .
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      SERVER_ADDRESS: 0.0.0.0
+      DB_URL: jdbc:postgresql://db:5432/nis2
+      DB_USER: nis2
+      DB_PASSWORD: nis2demo
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  nis2_pgdata:

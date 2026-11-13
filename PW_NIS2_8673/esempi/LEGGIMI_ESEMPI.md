@@ -1,0 +1,1 @@
+Tutti i JSON in questa cartella sono **esempi statici simulati**, non output ottenuti dalla web application avviata, non ricevute ufficiali e non documenti trasmessi al CSIRT. Lo script esegui_scenario.py crea la vera traccia locale degli endpoint dopo avvio del server.

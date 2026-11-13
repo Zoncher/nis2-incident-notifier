@@ -1,0 +1,33 @@
+{
+  "demoOnly": true,
+  "officialSubmission": false,
+  "incidentCode": "DEMO-RANSOM-2026",
+  "organization": "Impresa manifatturiera anonima - caso simulato",
+  "occurredAt": "2026-01-20T00:55:00",
+  "detectedAt": "2026-01-20T09:30:00",
+  "affectedService": "Logistica e magazzino",
+  "usersTotal": 30,
+  "usersImpacted": 30,
+  "observedOutageMinutes": 3330,
+  "serviceLevelMinutes": 120,
+  "classification": "IS-1",
+  "possibleExfiltration": true,
+  "confirmedDisclosure": true,
+  "documentType": "FINAL",
+  "version": "illustrative-FINAL-v1",
+  "description": "Cifratura di server e postazioni, infrastruttura isolata",
+  "mitigationActions": "Isolamento e backup verificati",
+  "impactDescription": "Interruzione servizi operativi",
+  "reclassificationHistory": [
+    {
+      "previous": "IS-3",
+      "next": "IS-1",
+      "reason": "NUOVA EVIDENZA SOLO SIMULATA di perdita esterna",
+      "changedAt": "DATA PRODOTTA DA SCRIPT REALE; QUI ESEMPIO STATICO"
+    }
+  ],
+  "rootCause": "In fase di approfondimento",
+  "recoveryActions": "Bonifica e restore dei backup",
+  "crossBorderImpact": "Nessuno segnalato",
+  "exampleOnly": true
+}

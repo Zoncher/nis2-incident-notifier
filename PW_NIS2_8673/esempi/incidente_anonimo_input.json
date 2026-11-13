@@ -1,0 +1,16 @@
+{
+  "demoOnly": true,
+  "officialSubmission": false,
+  "incidentCode": "DEMO-RANSOM-2026",
+  "organization": "Impresa manifatturiera anonima - caso simulato",
+  "occurredAt": "2026-01-20T00:55:00",
+  "detectedAt": "2026-01-20T09:30:00",
+  "affectedService": "Logistica e magazzino",
+  "usersTotal": 30,
+  "usersImpacted": 30,
+  "observedOutageMinutes": 3330,
+  "serviceLevelMinutes": 120,
+  "classification": "IS-3",
+  "possibleExfiltration": true,
+  "confirmedDisclosure": false
+}
